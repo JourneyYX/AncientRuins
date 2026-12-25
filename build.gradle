@@ -1,7 +1,7 @@
 buildscript {
     repositories {
-        jcenter()
-        maven { url = "https://maven.minecraftforge.net/" }
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
     }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
@@ -22,6 +22,7 @@ minecraft {
 }
 
 repositories {
+    maven { url = 'https://maven.minecraftforge.net/' }
     mavenCentral()
 }
 
