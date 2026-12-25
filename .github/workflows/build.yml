@@ -20,8 +20,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
       - name: Build MOD
-        run: ./gradlew --no-daemon build --stacktrace
+        run: gradle --no-daemon build --stacktrace
 
       - name: Upload MOD JAR
         uses: actions/upload-artifact@v4
