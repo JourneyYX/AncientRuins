@@ -14,19 +14,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java 8
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '8'
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '4.9'
+          java-version: '17'
 
       - name: Build MOD
-        run: gradle --no-daemon build --stacktrace
+        run: ./gradlew --no-daemon build --stacktrace
 
       - name: Upload MOD JAR
         uses: actions/upload-artifact@v4
