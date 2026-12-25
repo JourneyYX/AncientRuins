@@ -1,0 +1,12 @@
+{
+  "type": "item",
+  "name": "wizardry:spell_book",
+  "weight": 10,
+  "functions": [
+    {
+      "function": "wizardry:random_spell",
+      "tiers": ["basic", "apprentice", "advanced"],
+      "undiscovered_bias": 0.6
+    }
+  ]
+}
