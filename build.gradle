@@ -12,7 +12,8 @@ buildscript {
 
 apply plugin: 'net.minecraftforge.gradle.forge'
 
-version = '1.0'
+// 版本号、MC 版本、Forge 版本统一在 gradle.properties 中定义
+version = mod_version
 group = 'com.ancientruins'
 archivesBaseName = 'AncientRuins'
 
@@ -26,8 +27,8 @@ minecraft {
     // 改成 2860 会直接报 "Could not find forge-userdev.jar" 导致构建失败。
     // 2768 与 2860 同属 1.12.2 的 Forge 维护版，API 兼容，
     // 编译产物在 Forge 2860 的实际运行环境中已验证可正常加载。
-    version = "1.12.2-14.23.5.2768"
-    mappings = "stable_39"
+    version = "${mc_version}-${forge_version}"
+    mappings = mcp_mappings
 }
 
 repositories {
@@ -39,8 +40,38 @@ repositories {
 
 processResources {
     inputs.property 'version', project.version
-    inputs.property 'mcversion', '1.12.2'
+    inputs.property 'mcversion', mc_version
     filesMatching('mcmod.info') {
-        expand 'version': project.version, 'mcversion': '1.12.2'
+        expand 'version': project.version, 'mcversion': mc_version
     }
 }
+
+// 版本号单一来源：由 Gradle 自动生成 BuildInfo.java，代码通过 BuildInfo.VERSION 读取
+sourceSets {
+    main {
+        java {
+            srcDir "${buildDir}/generated/sources/ancientruins"
+        }
+    }
+}
+
+task generateBuildInfo {
+    def outFile = file("${buildDir}/generated/sources/ancientruins/com/ancientruins/BuildInfo.java")
+    inputs.property 'version', project.version
+    outputs.file outFile
+    doLast {
+        outFile.parentFile.mkdirs()
+        outFile.text = """package com.ancientruins;
+
+/** 自动生成，请勿手动修改；版本号改 gradle.properties 里的 mod_version。 */
+public final class BuildInfo {
+    public static final String VERSION = "${project.version}";
+
+    private BuildInfo() {
+    }
+}
+"""
+    }
+}
+
+tasks.compileJava.dependsOn generateBuildInfo

@@ -3,8 +3,8 @@
     "modid": "ancientruins",
     "name": "Ancient Ruins",
     "description": "Adds ancient ruin structures to world generation.",
-    "version": "1.0",
-    "mcversion": "1.12.2",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
     "authorList": ["Journey_YX"],
     "credits": ""
   }
