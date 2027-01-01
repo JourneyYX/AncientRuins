@@ -20,6 +20,12 @@ sourceCompatibility = JavaVersion.VERSION_1_8
 targetCompatibility = JavaVersion.VERSION_1_8
 
 minecraft {
+    // 重要：编译版本保持 2768，不要改成 2860。
+    // 原因：ForgeGradle 2.3 编译时必须下载 net.minecraftforge:forge:<版本>-userdev.jar，
+    // 而 1.12.2 的 Forge 从 2854 起在 maven 上只发布 installer/universal 包、没有 userdev，
+    // 改成 2860 会直接报 "Could not find forge-userdev.jar" 导致构建失败。
+    // 2768 与 2860 同属 1.12.2 的 Forge 维护版，API 兼容，
+    // 编译产物在 Forge 2860 的实际运行环境中已验证可正常加载。
     version = "1.12.2-14.23.5.2768"
     mappings = "stable_39"
 }
