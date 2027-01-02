@@ -90,7 +90,7 @@ public class EntityDreadlord extends EntityMob {
 
     public EntityDreadlord(World world) {
         super(world);
-        this.setSize(1.0F, 3.1F);
+        this.setSize(0.9F, 2.9F);
         this.experienceValue = 50;
     }
 

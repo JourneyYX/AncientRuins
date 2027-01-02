@@ -8,28 +8,27 @@ import net.minecraft.entity.Entity;
 import net.minecraft.util.math.MathHelper;
 
 /**
- * 恐惧魔王（Dreadlord，紫袍骷髅）的多段骨架方块模型。
+ * 恐惧魔王（Dreadlord / Naeus，紫袍骷髅）的多段骨架方块模型。
+ *
+ * <p>对照参考图复刻：紫色连帽长袍、骷髅脸红眼、胸口外露肋骨、骨手、
+ * 金腰带、长袍下摆、黑裤腿 + 骨纹、背后一对黑色蝙蝠翼、暗青细剑。</p>
  *
  * <p>坐标约定：模型空间 +Y 向下，-Z 为正面，1 格 = 16 像素；脚底位于 y = 24
- * （RenderLivingBase 会把模型原点放在脚底上方 1.5 格）。整体高约 51 像素（约 3.2 格）。</p>
+ * （RenderLivingBase 会把模型原点放在脚底上方 1.5 格）。整体高约 44 像素（约 2.75 格），
+ * 翼展约 35 像素。</p>
  *
- * <p>骨架层级：躯干 → 披肩/腰带/下摆/前襟/两段披风；兜帽 → 帽尖/下颌；
- * 上臂 → 前臂 → 骨手 → 剑；大腿 → 小腿 → 靴子。共 27 个部件。</p>
+ * <p>骨架层级：躯干 → 腰带/袍摆/左右翼（翼根 → 翼尖）；兜帽 → 顶褶；
+ * 上臂 → 前臂 → 骨手 → 剑；大腿 → 小腿 → 靴子。共 28 个部件。</p>
  *
  * <p>贴图 128×128：textures/entity/dreadlord.png；发光层：textures/entity/dreadlord_glow.png。</p>
  */
 public class ModelDreadlord extends ModelBase {
 
     public final ModelRenderer torso;
-    public final ModelRenderer mantle;
     public final ModelRenderer belt;
     public final ModelRenderer skirt;
-    public final ModelRenderer tabard;
-    public final ModelRenderer cape1;
-    public final ModelRenderer cape2;
     public final ModelRenderer hood;
-    public final ModelRenderer hoodTip;
-    public final ModelRenderer jaw;
+    public final ModelRenderer hoodFold;
     public final ModelRenderer armRight;
     public final ModelRenderer forearmRight;
     public final ModelRenderer handRight;
@@ -47,151 +46,171 @@ public class ModelDreadlord extends ModelBase {
     public final ModelRenderer thighLeft;
     public final ModelRenderer shinLeft;
     public final ModelRenderer bootLeft;
+    public final ModelRenderer wingR1;
+    public final ModelRenderer wingR2;
+    public final ModelRenderer wingR3;
+    public final ModelRenderer wingL1;
+    public final ModelRenderer wingL2;
+    public final ModelRenderer wingL3;
 
     public ModelDreadlord() {
         this.textureWidth = 128;
         this.textureHeight = 128;
 
-        torso = part(9, 0);
-        torso.addBox(-7F, -12F, -4F, 14, 14, 8);
-        torso.setRotationPoint(0F, -4F, 0F);
+        torso = part(41, 0);
+        torso.addBox(-5.5F, -14F, -3F, 11, 14, 6);
+        torso.setRotationPoint(0F, 4F, 0F);
 
-        mantle = part(49, 75);
-        mantle.addBox(-8F, -12F, -4F, 16, 3, 8);
-        mantle.setRotationPoint(0F, -12F, 0F);
-        torso.addChild(mantle);
-
-        belt = part(0, 75);
-        belt.addBox(-7.5F, -3F, -4.5F, 15, 3, 9);
+        belt = part(17, 51);
+        belt.addBox(-6F, -3F, -3.5F, 12, 3, 7);
         belt.setRotationPoint(0F, 0F, 0F);
         torso.addChild(belt);
 
-        skirt = part(0, 24);
-        skirt.addBox(-8F, 0F, -5F, 16, 8, 10);
-        skirt.setRotationPoint(0F, 2F, 0F);
+        skirt = part(76, 0);
+        skirt.addBox(-6F, -2F, -3.5F, 12, 11, 7);
+        skirt.setRotationPoint(0F, -2F, 0F);
         torso.addChild(skirt);
 
-        tabard = part(96, 60);
-        tabard.addBox(-2.5F, 0F, -0.5F, 5, 12, 1);
-        tabard.setRotationPoint(0F, 1F, -5.2F);
-        tabard.rotateAngleX = 0.05F;
-        torso.addChild(tabard);
+        hood = part(0, 0);
+        hood.addBox(-5F, -11F, -5F, 10, 10, 10);
+        hood.setRotationPoint(0F, -10F, 0F);
 
-        cape1 = part(21, 43);
-        cape1.addBox(-6F, 0F, 0F, 12, 14, 1);
-        cape1.setRotationPoint(0F, -11F, 4.1F);
-        cape1.rotateAngleX = 0.1F;
-        torso.addChild(cape1);
+        hoodFold = part(99, 51);
+        hoodFold.addBox(-3.5F, 0F, -2.5F, 7, 1, 5);
+        hoodFold.setRotationPoint(0F, -11F, 0F);
+        hoodFold.rotateAngleX = 0.1F;
+        hood.addChild(hoodFold);
 
-        cape2 = part(48, 43);
-        cape2.addBox(-5.5F, 0F, 0F, 11, 14, 1);
-        cape2.setRotationPoint(0F, 13.5F, 0.4F);
-        cape2.rotateAngleX = 0.06F;
-        cape1.addChild(cape2);
+        armRight = part(67, 38);
+        armRight.addBox(-2F, 0F, -2F, 4, 7, 4);
+        armRight.setRotationPoint(-6.2F, -8F, 0F);
+        armRight.rotateAngleX = -0.16F;
+        armRight.rotateAngleZ = 0.1F;
 
-        hood = part(54, 0);
-        hood.addBox(-4.5F, -11F, -4.5F, 9, 11, 9);
-        hood.setRotationPoint(0F, -16F, 0F);
-
-        hoodTip = part(26, 88);
-        hoodTip.addBox(-1.5F, -5F, 0F, 3, 5, 2);
-        hoodTip.setRotationPoint(0F, -9F, 4.2F);
-        hoodTip.rotateAngleX = 0.55F;
-        hood.addChild(hoodTip);
-
-        jaw = part(63, 88);
-        jaw.addBox(-2.5F, 0F, -1F, 5, 3, 1);
-        jaw.setRotationPoint(0F, -3F, -4.6F);
-        hood.addChild(jaw);
-
-        armRight = part(103, 24);
-        armRight.addBox(-2.5F, 0F, -2.5F, 5, 11, 5);
-        armRight.setRotationPoint(-8.5F, -14F, 0F);
-        armRight.rotateAngleX = -0.3F;
-        armRight.rotateAngleZ = 0.12F;
-
-        forearmRight = part(62, 60);
-        forearmRight.addBox(-2F, 0F, -2F, 4, 10, 4);
-        forearmRight.setRotationPoint(0F, 11F, 0F);
-        forearmRight.rotateAngleX = -0.62F;
+        forearmRight = part(84, 38);
+        forearmRight.addBox(-2F, 0F, -2F, 4, 7, 4);
+        forearmRight.setRotationPoint(0F, 7F, 0F);
+        forearmRight.rotateAngleX = -0.2F;
         armRight.addChild(forearmRight);
 
-        handRight = part(98, 75);
+        handRight = part(56, 51);
         handRight.addBox(-2F, 0F, -2F, 4, 4, 4);
-        handRight.setRotationPoint(0F, 10F, 0F);
-        handRight.rotateAngleX = 0.25F;
+        handRight.setRotationPoint(0F, 7F, 0F);
+        handRight.rotateAngleX = 0.1F;
         forearmRight.addChild(handRight);
 
         sword = new ModelRenderer(this, 0, 0);
         sword.setRotationPoint(0F, 2.5F, -0.5F);
-        sword.rotateAngleX = -0.85F;
+        sword.rotateAngleX = -0.55F;
         handRight.addChild(sword);
 
-        grip = part(17, 88);
+        grip = part(90, 51);
         grip.addBox(-1F, -2F, -1F, 2, 6, 2);
         grip.setRotationPoint(0F, 0F, 0F);
         sword.addChild(grip);
 
-        guard = part(37, 88);
-        guard.addBox(-3.5F, 4F, -1.5F, 7, 2, 3);
+        guard = part(0, 63);
+        guard.addBox(-3.5F, 4F, -1.5F, 7, 1, 3);
         guard.setRotationPoint(0F, 0F, 0F);
         sword.addChild(guard);
 
-        blade = part(0, 0);
-        blade.addBox(-1.5F, 6F, -0.5F, 3, 22, 1);
+        blade = part(115, 0);
+        blade.addBox(-1.5F, 5F, -0.5F, 3, 16, 1);
         blade.setRotationPoint(0F, 0F, 0F);
         sword.addChild(blade);
 
-        bladeTip = part(58, 88);
-        bladeTip.addBox(-0.5F, 28F, -0.5F, 1, 4, 1);
+        bladeTip = part(21, 63);
+        bladeTip.addBox(-0.5F, 21F, -0.5F, 1, 2, 1);
         bladeTip.setRotationPoint(0F, 0F, 0F);
         sword.addChild(bladeTip);
 
-        armLeft = part(0, 43);
-        armLeft.addBox(-2.5F, 0F, -2.5F, 5, 11, 5);
-        armLeft.setRotationPoint(8.5F, -14F, 0F);
-        armLeft.rotateAngleX = -0.12F;
+        armLeft = part(101, 38);
+        armLeft.addBox(-2F, 0F, -2F, 4, 7, 4);
+        armLeft.setRotationPoint(6.2F, -8F, 0F);
+        armLeft.rotateAngleX = -0.1F;
         armLeft.rotateAngleZ = -0.1F;
 
-        forearmLeft = part(79, 60);
-        forearmLeft.addBox(-2F, 0F, -2F, 4, 10, 4);
-        forearmLeft.setRotationPoint(0F, 11F, 0F);
-        forearmLeft.rotateAngleX = -0.3F;
+        forearmLeft = part(0, 51);
+        forearmLeft.addBox(-2F, 0F, -2F, 4, 7, 4);
+        forearmLeft.setRotationPoint(0F, 7F, 0F);
+        forearmLeft.rotateAngleX = -0.14F;
         armLeft.addChild(forearmLeft);
 
-        handLeft = part(0, 88);
+        handLeft = part(73, 51);
         handLeft.addBox(-2F, 0F, -2F, 4, 4, 4);
-        handLeft.setRotationPoint(0F, 10F, 0F);
-        handLeft.rotateAngleX = 0.15F;
+        handLeft.setRotationPoint(0F, 7F, 0F);
+        handLeft.rotateAngleX = 0.08F;
         forearmLeft.addChild(handLeft);
 
-        thighRight = part(53, 24);
-        thighRight.addBox(-3F, 0F, -3F, 6, 10, 6);
-        thighRight.setRotationPoint(-3.5F, -2F, 0F);
+        thighRight = part(78, 21);
+        thighRight.addBox(-2F, 0F, -2F, 4, 8, 4);
+        thighRight.setRotationPoint(-2.3F, 4F, 0F);
 
-        shinRight = part(73, 43);
-        shinRight.addBox(-2.5F, 0F, -2.5F, 5, 10, 5);
-        shinRight.setRotationPoint(0F, 10F, 0F);
+        shinRight = part(95, 21);
+        shinRight.addBox(-2F, 0F, -2F, 4, 8, 4);
+        shinRight.setRotationPoint(0F, 8F, 0F);
         thighRight.addChild(shinRight);
 
-        bootRight = part(0, 60);
-        bootRight.addBox(-3.5F, 0F, -4.2F, 7, 6, 8);
-        bootRight.setRotationPoint(0F, 10F, 0F);
+        bootRight = part(17, 38);
+        bootRight.addBox(-2.5F, 0F, -3.5F, 5, 4, 7);
+        bootRight.setRotationPoint(0F, 8F, 0F);
         shinRight.addChild(bootRight);
 
-        thighLeft = part(78, 24);
-        thighLeft.addBox(-3F, 0F, -3F, 6, 10, 6);
-        thighLeft.setRotationPoint(3.5F, -2F, 0F);
+        thighLeft = part(112, 21);
+        thighLeft.addBox(-2F, 0F, -2F, 4, 8, 4);
+        thighLeft.setRotationPoint(2.3F, 4F, 0F);
 
-        shinLeft = part(94, 43);
-        shinLeft.addBox(-2.5F, 0F, -2.5F, 5, 10, 5);
-        shinLeft.setRotationPoint(0F, 10F, 0F);
+        shinLeft = part(0, 38);
+        shinLeft.addBox(-2F, 0F, -2F, 4, 8, 4);
+        shinLeft.setRotationPoint(0F, 8F, 0F);
         thighLeft.addChild(shinLeft);
 
-        bootLeft = part(31, 60);
-        bootLeft.addBox(-3.5F, 0F, -4.2F, 7, 6, 8);
-        bootLeft.setRotationPoint(0F, 10F, 0F);
+        bootLeft = part(42, 38);
+        bootLeft.addBox(-2.5F, 0F, -3.5F, 5, 4, 7);
+        bootLeft.setRotationPoint(0F, 8F, 0F);
         shinLeft.addChild(bootLeft);
+
+        wingR1 = part(0, 21);
+        wingR1.addBox(-5F, -15F, 0F, 5, 15, 1);
+        wingR1.setRotationPoint(-2.5F, -11.5F, 3.2F);
+        wingR1.rotateAngleX = 0.05F;
+        wingR1.rotateAngleZ = -0.12F;
+        torso.addChild(wingR1);
+
+        wingR2 = part(26, 21);
+        wingR2.addBox(-5F, -14F, 0F, 5, 14, 1);
+        wingR2.setRotationPoint(-2.5F, -11.5F, 3.2F);
+        wingR2.rotateAngleX = 0.05F;
+        wingR2.rotateAngleZ = -0.62F;
+        torso.addChild(wingR2);
+
+        wingR3 = part(52, 21);
+        wingR3.addBox(-5F, -12F, 0F, 5, 12, 1);
+        wingR3.setRotationPoint(-2.5F, -11.5F, 3.2F);
+        wingR3.rotateAngleX = 0.05F;
+        wingR3.rotateAngleZ = -1.15F;
+        torso.addChild(wingR3);
+
+        wingL1 = part(13, 21);
+        wingL1.addBox(0F, -15F, 0F, 5, 15, 1);
+        wingL1.setRotationPoint(2.5F, -11.5F, 3.2F);
+        wingL1.rotateAngleX = 0.05F;
+        wingL1.rotateAngleZ = 0.12F;
+        torso.addChild(wingL1);
+
+        wingL2 = part(39, 21);
+        wingL2.addBox(0F, -14F, 0F, 5, 14, 1);
+        wingL2.setRotationPoint(2.5F, -11.5F, 3.2F);
+        wingL2.rotateAngleX = 0.05F;
+        wingL2.rotateAngleZ = 0.62F;
+        torso.addChild(wingL2);
+
+        wingL3 = part(65, 21);
+        wingL3.addBox(0F, -12F, 0F, 5, 12, 1);
+        wingL3.setRotationPoint(2.5F, -11.5F, 3.2F);
+        wingL3.rotateAngleX = 0.05F;
+        wingL3.rotateAngleZ = 1.15F;
+        torso.addChild(wingL3);
 
     }
 
@@ -222,26 +241,33 @@ public class ModelDreadlord extends ModelBase {
         float breathe = MathHelper.sin(ageInTicks * 0.06F);
         float sway = MathHelper.sin(ageInTicks * 0.045F);
 
-        // ---------- 头部：兜帽随视线转动，帽尖与下颌轻晃 ----------
         hood.rotateAngleY = netHeadYaw * 0.017453292F;
         hood.rotateAngleX = headPitch * 0.017453292F + 0.02F + breathe * 0.018F;
         hood.rotateAngleZ = 0.0F;
-        hoodTip.rotateAngleX = 0.55F + MathHelper.sin(ageInTicks * 0.075F) * 0.07F + walk * 0.22F;
-        jaw.rotateAngleX = 0.04F + walk * 0.05F + MathHelper.sin(ageInTicks * 0.11F) * 0.015F;
+        hoodFold.rotateAngleX = 0.10F + MathHelper.sin(ageInTicks * 0.075F) * 0.05F + walk * 0.12F;
 
-        // ---------- 躯干与布料 ----------
         torso.rotateAngleX = 0.03F + breathe * 0.014F;
         torso.rotateAngleY = 0.0F;
         torso.rotateAngleZ = sway * 0.015F * (0.4F + walk);
-        mantle.rotateAngleX = breathe * 0.008F;
         skirt.rotateAngleX = breathe * 0.010F + walk * 0.10F;
-        tabard.rotateAngleX = 0.05F + MathHelper.sin(ageInTicks * 0.07F + 0.6F) * 0.03F + walk * 0.28F;
 
-        // ---------- 两段式披风：错开相位摆动 ----------
-        cape1.rotateAngleX = 0.10F + breathe * 0.022F + walk * 0.30F;
-        cape2.rotateAngleX = 0.06F + MathHelper.sin(ageInTicks * 0.07F - 0.9F) * 0.055F + walk * 0.22F;
+        float flap = MathHelper.sin(ageInTicks * 0.075F) * 0.09F;
+        float sweep = MathHelper.cos(ageInTicks * 0.055F) * 0.05F;
+        wingR1.rotateAngleZ = -0.12F - flap - walk * 0.10F;
+        wingL1.rotateAngleZ = 0.12F + flap + walk * 0.10F;
+        wingR2.rotateAngleZ = -0.62F - flap * 0.95F - walk * 0.16F;
+        wingL2.rotateAngleZ = 0.62F + flap * 0.95F + walk * 0.16F;
+        wingR3.rotateAngleZ = -1.15F - flap * 0.80F - walk * 0.22F;
+        wingL3.rotateAngleZ = 1.15F + flap * 0.80F + walk * 0.22F;
+        wingR1.rotateAngleY = sweep;
+        wingL1.rotateAngleY = -sweep;
+        wingR1.rotateAngleX = 0.05F + breathe * 0.02F;
+        wingL1.rotateAngleX = 0.05F + breathe * 0.02F;
+        wingR2.rotateAngleX = 0.05F + breathe * 0.02F;
+        wingL2.rotateAngleX = 0.05F + breathe * 0.02F;
+        wingR3.rotateAngleX = 0.05F + breathe * 0.02F;
+        wingL3.rotateAngleX = 0.05F + breathe * 0.02F;
 
-        // ---------- 双腿：髋 → 膝 → 踝 三节联动 ----------
         float legR = MathHelper.cos(phase) * 0.55F * walk;
         float legL = MathHelper.cos(phase + (float) Math.PI) * 0.55F * walk;
         float kneeR = Math.max(0.0F, MathHelper.sin(phase + 1.05F)) * 0.95F * walk;
@@ -253,21 +279,19 @@ public class ModelDreadlord extends ModelBase {
         bootRight.rotateAngleX = -0.45F * kneeR - 0.10F * legR;
         bootLeft.rotateAngleX = -0.45F * kneeL - 0.10F * legL;
 
-        // ---------- 左臂：肩 → 肘 → 腕 自由摆动 ----------
         float armL = MathHelper.cos(phase + (float) Math.PI) * 0.40F * walk;
-        armLeft.rotateAngleX = -0.12F + armL;
+        armLeft.rotateAngleX = -0.10F + armL;
         armLeft.rotateAngleY = 0.0F;
         armLeft.rotateAngleZ = -0.10F - 0.04F * walk;
-        forearmLeft.rotateAngleX = -0.30F - Math.max(0.0F, armL / 0.40F) * 0.40F * walk;
-        handLeft.rotateAngleX = 0.15F + 0.10F * walk;
+        forearmLeft.rotateAngleX = -0.14F - Math.max(0.0F, armL / 0.40F) * 0.35F * walk;
+        handLeft.rotateAngleX = 0.08F + 0.10F * walk;
 
-        // ---------- 右臂：握剑，随步伐小幅晃动 ----------
-        armRight.rotateAngleX = -0.30F + breathe * 0.03F - 0.10F * walk + MathHelper.cos(phase) * 0.10F * walk;
+        armRight.rotateAngleX = -0.16F + breathe * 0.03F - 0.10F * walk + MathHelper.cos(phase) * 0.10F * walk;
         armRight.rotateAngleY = 0.0F;
-        armRight.rotateAngleZ = 0.12F + 0.02F * MathHelper.sin(ageInTicks * 0.05F);
-        forearmRight.rotateAngleX = -0.62F + 0.06F * walk;
-        handRight.rotateAngleX = 0.25F;
-        sword.rotateAngleX = -0.85F;
+        armRight.rotateAngleZ = 0.10F + 0.02F * MathHelper.sin(ageInTicks * 0.05F);
+        forearmRight.rotateAngleX = -0.20F + 0.04F * walk;
+        handRight.rotateAngleX = 0.10F;
+        sword.rotateAngleX = -0.55F;
 
         if (!(entityIn instanceof EntityDreadlord)) {
             return;
@@ -281,127 +305,141 @@ public class ModelDreadlord extends ModelBase {
 
         switch (state) {
             case EntityDreadlord.STATE_CHARGE_WINDUP: {
-                // 压低身体、收剑蓄力，下颌张开，披风向两边炸起
                 float p = clamp01(tick / (float) EntityDreadlord.CHARGE_WINDUP_TICKS);
                 float shake = MathHelper.sin(ageInTicks * 2.6F) * 0.025F * p;
                 torso.rotateAngleX += 0.10F * p + shake;
                 hood.rotateAngleX -= 0.20F * p;
-                jaw.rotateAngleX = 0.05F + 0.22F * p + shake;
                 thighRight.rotateAngleX = -0.42F * p;
                 shinRight.rotateAngleX = 0.62F * p;
                 bootRight.rotateAngleX = -0.25F * p;
                 thighLeft.rotateAngleX = 0.32F * p;
                 shinLeft.rotateAngleX = 0.30F * p;
                 bootLeft.rotateAngleX = -0.10F * p;
-                armRight.rotateAngleX = -0.30F - 0.70F * p + shake;
-                forearmRight.rotateAngleX = -0.62F - 0.30F * p;
-                sword.rotateAngleX = -0.85F + 0.20F * p;
-                armLeft.rotateAngleX = -0.12F + 0.55F * p;
+                armRight.rotateAngleX = -0.16F - 0.70F * p + shake;
+                forearmRight.rotateAngleX = -0.20F - 0.30F * p;
+                sword.rotateAngleX = -0.55F + 0.20F * p;
+                armLeft.rotateAngleX = -0.10F + 0.55F * p;
                 armLeft.rotateAngleZ = -0.10F - 0.25F * p;
-                forearmLeft.rotateAngleX = -0.30F - 0.55F * p;
-                cape1.rotateAngleX = 0.10F + 0.38F * p + shake;
-                cape2.rotateAngleX = 0.06F + 0.25F * p + shake * 1.5F;
+                forearmLeft.rotateAngleX = -0.14F - 0.55F * p;
+                wingR1.rotateAngleZ = -0.12F - 0.62F * p + shake;
+                wingL1.rotateAngleZ = 0.12F + 0.62F * p - shake;
+                wingR2.rotateAngleZ = -0.62F - 0.52F * p + shake;
+                wingL2.rotateAngleZ = 0.62F + 0.52F * p - shake;
+                wingR3.rotateAngleZ = -1.15F - 0.36F * p + shake;
+                wingL3.rotateAngleZ = 1.15F + 0.36F * p - shake;
                 skirt.rotateAngleX += 0.10F * p;
-                tabard.rotateAngleX += 0.25F * p;
                 break;
             }
             case EntityDreadlord.STATE_CHARGING: {
-                // 弓步突刺：剑臂前伸、另一手后收，披风向后拉直
                 float bob = MathHelper.sin(ageInTicks * 1.5F) * 0.03F;
                 torso.rotateAngleX += 0.22F + bob;
                 hood.rotateAngleX -= 0.34F;
-                jaw.rotateAngleX = 0.28F;
                 thighRight.rotateAngleX = -0.78F;
                 shinRight.rotateAngleX = 0.36F;
                 bootRight.rotateAngleX = -0.12F;
                 thighLeft.rotateAngleX = 0.72F;
                 shinLeft.rotateAngleX = 0.55F;
                 bootLeft.rotateAngleX = 0.20F;
-                armRight.rotateAngleX = -1.42F + bob;
+                armRight.rotateAngleX = -1.30F + bob;
                 forearmRight.rotateAngleX = -0.08F;
                 handRight.rotateAngleX = 0.0F;
-                sword.rotateAngleX = -0.12F;
+                sword.rotateAngleX = -0.10F;
                 armLeft.rotateAngleX = 0.88F;
                 armLeft.rotateAngleZ = -0.38F;
                 forearmLeft.rotateAngleX = -0.55F;
-                cape1.rotateAngleX = 0.80F + bob * 2.0F;
-                cape2.rotateAngleX = 0.50F + bob * 2.0F;
+                wingR1.rotateAngleZ = -0.70F + bob;
+                wingL1.rotateAngleZ = 0.70F - bob;
+                wingR2.rotateAngleZ = -1.00F + bob;
+                wingL2.rotateAngleZ = 1.00F - bob;
+                wingR3.rotateAngleZ = -1.32F + bob;
+                wingL3.rotateAngleZ = 1.32F - bob;
+                wingR1.rotateAngleX = -0.38F;
+                wingL1.rotateAngleX = -0.38F;
+                wingR2.rotateAngleX = -0.38F;
+                wingL2.rotateAngleX = -0.38F;
+                wingR3.rotateAngleX = -0.38F;
+                wingL3.rotateAngleX = -0.38F;
                 skirt.rotateAngleX += 0.22F;
-                tabard.rotateAngleX += 0.55F;
                 break;
             }
             case EntityDreadlord.STATE_CLEAVE_WINDUP: {
-                // 举剑过顶，身体后仰
                 float p = clamp01(tick / (float) EntityDreadlord.CLEAVE_WINDUP_TICKS);
                 float shake = MathHelper.sin(ageInTicks * 2.2F) * 0.02F * p;
                 torso.rotateAngleX -= 0.10F * p + shake;
                 hood.rotateAngleX -= 0.14F * p;
-                jaw.rotateAngleX = 0.04F + 0.18F * p;
-                armRight.rotateAngleX = -0.30F - 2.30F * p;
-                forearmRight.rotateAngleX = -0.62F - 0.25F * p;
-                handRight.rotateAngleX = 0.25F - 0.10F * p;
-                sword.rotateAngleX = -0.85F + 0.90F * p;
-                armLeft.rotateAngleX = -0.12F - 0.55F * p;
+                armRight.rotateAngleX = -0.16F - 2.35F * p;
+                forearmRight.rotateAngleX = -0.20F - 0.25F * p;
+                handRight.rotateAngleX = 0.10F - 0.10F * p;
+                sword.rotateAngleX = -0.55F + 0.90F * p;
+                armLeft.rotateAngleX = -0.10F - 0.55F * p;
                 armLeft.rotateAngleZ = -0.10F - 0.40F * p;
-                forearmLeft.rotateAngleX = -0.30F - 0.45F * p;
+                forearmLeft.rotateAngleX = -0.14F - 0.45F * p;
                 thighRight.rotateAngleX = -0.14F * p;
                 thighLeft.rotateAngleX = 0.16F * p;
                 shinRight.rotateAngleX = 0.20F * p;
-                cape1.rotateAngleX = 0.10F + 0.30F * p;
-                cape2.rotateAngleX = 0.06F + 0.20F * p;
+                wingR1.rotateAngleZ = -0.12F - 0.60F * p;
+                wingL1.rotateAngleZ = 0.12F + 0.60F * p;
+                wingR2.rotateAngleZ = -0.62F - 0.46F * p;
+                wingL2.rotateAngleZ = 0.62F + 0.46F * p;
+                wingR3.rotateAngleZ = -1.15F - 0.30F * p;
+                wingL3.rotateAngleZ = 1.15F + 0.30F * p;
                 break;
             }
             case EntityDreadlord.STATE_CLEAVING: {
-                // 前 5 tick 落剑（与伤害判定同拍），随后保持收势
                 float p = clamp01(tick / (float) EntityDreadlord.CLEAVING_TICKS);
                 float swing = clamp01(p / 0.5F);
                 swing = swing * swing * (3.0F - 2.0F * swing);
-                armRight.rotateAngleX = -2.60F + 3.30F * swing;
-                forearmRight.rotateAngleX = -0.87F + 0.95F * swing;
-                handRight.rotateAngleX = 0.15F;
-                sword.rotateAngleX = 0.05F - 1.35F * swing;
+                armRight.rotateAngleX = -2.51F + 3.30F * swing;
+                forearmRight.rotateAngleX = -0.45F + 0.95F * swing;
+                handRight.rotateAngleX = 0.10F;
+                sword.rotateAngleX = 0.35F - 1.35F * swing;
                 torso.rotateAngleX += 0.02F + 0.14F * swing;
                 hood.rotateAngleX += 0.10F * swing - 0.16F * (1.0F - swing);
-                jaw.rotateAngleX = 0.06F + 0.26F * swing;
-                armLeft.rotateAngleX = -0.67F + 0.80F * swing;
+                armLeft.rotateAngleX = -0.65F + 0.80F * swing;
                 armLeft.rotateAngleZ = -0.50F + 0.38F * swing;
-                forearmLeft.rotateAngleX = -0.75F + 0.60F * swing;
+                forearmLeft.rotateAngleX = -0.59F + 0.50F * swing;
                 thighRight.rotateAngleX = -0.38F * swing;
                 shinRight.rotateAngleX = 0.42F * swing;
                 bootRight.rotateAngleX = -0.15F * swing;
                 thighLeft.rotateAngleX = 0.32F * swing;
                 shinLeft.rotateAngleX = 0.36F * swing;
                 bootLeft.rotateAngleX = 0.16F * swing;
-                cape1.rotateAngleX = 0.45F - 0.25F * swing;
-                cape2.rotateAngleX = 0.30F - 0.15F * swing;
+                wingR1.rotateAngleZ = -0.72F + 0.42F * swing;
+                wingL1.rotateAngleZ = 0.72F - 0.42F * swing;
+                wingR2.rotateAngleZ = -1.08F + 0.34F * swing;
+                wingL2.rotateAngleZ = 1.08F - 0.34F * swing;
+                wingR3.rotateAngleZ = -1.45F + 0.24F * swing;
+                wingL3.rotateAngleZ = 1.45F - 0.24F * swing;
                 skirt.rotateAngleX += 0.10F * swing;
-                tabard.rotateAngleX += 0.20F * (1.0F - swing);
                 break;
             }
             case EntityDreadlord.STATE_RECOVER: {
                 float p = clamp01(tick / (float) EntityDreadlord.RECOVER_TICKS);
-                armRight.rotateAngleX = -0.30F + 0.16F * p;
-                forearmRight.rotateAngleX = -0.62F + 0.10F * p;
+                armRight.rotateAngleX = -0.16F + 0.16F * p;
+                forearmRight.rotateAngleX = -0.20F + 0.10F * p;
                 torso.rotateAngleX += 0.05F * (1.0F - p);
                 break;
             }
             case EntityDreadlord.STATE_MELEE: {
-                // 普攻：抬剑 → 斜劈 → 收剑
                 float p = clamp01(tick / (float) EntityDreadlord.MELEE_TICKS);
                 float raise = p < 0.30F ? p / 0.30F : 1.0F;
                 float chop = p < 0.30F ? 0.0F : (p < 0.65F ? (p - 0.30F) / 0.35F : 1.0F);
                 float back = p < 0.65F ? 0.0F : (p - 0.65F) / 0.35F;
-                armRight.rotateAngleX = -0.30F - 1.45F * raise + 2.05F * chop + 0.18F * back;
-                forearmRight.rotateAngleX = -0.62F - 0.35F * raise + 0.55F * chop;
-                sword.rotateAngleX = -0.85F - 0.15F * raise + 0.50F * chop;
+                armRight.rotateAngleX = -0.16F - 1.45F * raise + 2.05F * chop + 0.18F * back;
+                forearmRight.rotateAngleX = -0.20F - 0.35F * raise + 0.55F * chop;
+                sword.rotateAngleX = -0.55F - 0.15F * raise + 0.50F * chop;
                 torso.rotateAngleX += 0.12F * chop - 0.05F * raise;
                 hood.rotateAngleX += 0.08F * chop;
-                jaw.rotateAngleX = 0.05F + 0.15F * chop;
-                armLeft.rotateAngleX = -0.12F + 0.35F * raise - 0.50F * chop;
-                forearmLeft.rotateAngleX = -0.30F - 0.35F * raise + 0.25F * chop;
+                armLeft.rotateAngleX = -0.10F + 0.35F * raise - 0.50F * chop;
+                forearmLeft.rotateAngleX = -0.14F - 0.35F * raise + 0.25F * chop;
                 thighRight.rotateAngleX += -0.18F * chop;
                 shinRight.rotateAngleX += 0.22F * chop;
-                cape1.rotateAngleX += 0.15F * chop;
+                wingR1.rotateAngleZ -= 0.22F * chop;
+                wingL1.rotateAngleZ += 0.22F * chop;
+                wingR2.rotateAngleZ -= 0.18F * chop;
+                wingL2.rotateAngleZ += 0.18F * chop;
+                wingR3.rotateAngleZ -= 0.12F * chop;
+                wingL3.rotateAngleZ += 0.12F * chop;
                 break;
             }
             default:

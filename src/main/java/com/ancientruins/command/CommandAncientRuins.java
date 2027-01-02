@@ -114,7 +114,7 @@ public class CommandAncientRuins extends CommandBase {
         }
 
         sender.sendMessage(new TextComponentString(
-            TextFormatting.DARK_RED + "[AncientRuins] 恐惧魔王已生成：100 血，普攻 / 冲锋 / 重劈（v1.8 恐惧魔王版，屏幕上方有血条与预警提示）"
+            TextFormatting.DARK_RED + "[AncientRuins] 恐惧魔王已生成：100 血，普攻 / 冲锋 / 重劈（v1.9 恐惧魔王复刻版，屏幕上方有血条与预警提示）"
         ));
     }
 }
