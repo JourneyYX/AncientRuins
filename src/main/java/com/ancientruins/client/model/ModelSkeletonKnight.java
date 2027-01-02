@@ -1,5 +1,7 @@
 package com.ancientruins.client.model;
 
+import com.ancientruins.entity.EntitySkeletonKnight;
+
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
@@ -214,5 +216,102 @@ public class ModelSkeletonKnight extends ModelBase {
 
         // 披风在身后轻轻摆动
         cloak.rotateAngleX = 0.12F + MathHelper.sin(ageInTicks * 0.08F) * 0.04F + walk * 0.22F;
+
+        // ---------- 技能动作：根据服务端同步的状态和已进行 tick 摆姿势 ----------
+        if (!(entityIn instanceof EntitySkeletonKnight)) {
+            return;
+        }
+        EntitySkeletonKnight boss = (EntitySkeletonKnight) entityIn;
+        int state = boss.getActionState();
+        if (state == EntitySkeletonKnight.STATE_IDLE) {
+            return;
+        }
+        int tick = boss.getActionTick();
+
+        switch (state) {
+            case EntitySkeletonKnight.STATE_CHARGE_WINDUP: {
+                // 前倾压低身体、双臂后收，蓄力发抖
+                float p = clamp01(tick / (float) EntitySkeletonKnight.CHARGE_WINDUP_TICKS);
+                float shake = MathHelper.sin(ageInTicks * 2.4F) * 0.03F * p;
+                torso.rotateAngleX += 0.05F * p + shake;
+                head.rotateAngleX -= 0.10F * p;
+                legRight.rotateAngleX = -0.30F * p;
+                legLeft.rotateAngleX = 0.26F * p;
+                armRight.rotateAngleX = -0.78F - 0.35F * p;
+                armRight.rotateAngleZ = 0.12F + 0.30F * p;
+                armLeft.rotateAngleX = -0.05F + 0.45F * p;
+                armLeft.rotateAngleZ = -0.10F - 0.25F * p;
+                cloak.rotateAngleX = 0.12F + 0.35F * p + shake;
+                break;
+            }
+            case EntitySkeletonKnight.STATE_CHARGING: {
+                // 俯身冲刺：一腿前伸一腿后蹬，披风向后拉直
+                float bob = MathHelper.sin(ageInTicks * 1.4F) * 0.04F;
+                torso.rotateAngleX += 0.14F + bob;
+                head.rotateAngleX -= 0.16F;
+                legRight.rotateAngleX = -0.62F;
+                legLeft.rotateAngleX = 0.58F;
+                armRight.rotateAngleX = -0.35F;
+                armRight.rotateAngleZ = 0.45F;
+                armLeft.rotateAngleX = 0.95F;
+                armLeft.rotateAngleZ = -0.20F;
+                cloak.rotateAngleX = 0.65F + bob * 2.0F;
+                break;
+            }
+            case EntitySkeletonKnight.STATE_CLEAVE_WINDUP: {
+                // 举剑过顶，身体略后仰，蓄力发抖
+                float p = clamp01(tick / (float) EntitySkeletonKnight.CLEAVE_WINDUP_TICKS);
+                float shake = MathHelper.sin(ageInTicks * 2.0F) * 0.025F * p;
+                armRight.rotateAngleX = -0.78F - 1.97F * p;
+                armRight.rotateAngleZ = 0.12F - 0.20F * p;
+                armLeft.rotateAngleX = -0.05F - 0.55F * p;
+                armLeft.rotateAngleZ = -0.10F - 0.35F * p;
+                torso.rotateAngleX -= 0.06F * p + shake;
+                head.rotateAngleX -= 0.12F * p;
+                cloak.rotateAngleX = 0.12F + 0.28F * p;
+                break;
+            }
+            case EntitySkeletonKnight.STATE_CLEAVING: {
+                // 快速下劈：前 5 tick 落剑（与伤害判定同拍），之后保持收势
+                float p = clamp01(tick / (float) EntitySkeletonKnight.CLEAVING_TICKS);
+                float swing = clamp01(p / 0.5F);
+                swing = swing * swing * (3.0F - 2.0F * swing);
+                armRight.rotateAngleX = -2.75F + 3.15F * swing;
+                armRight.rotateAngleZ = -0.08F;
+                armLeft.rotateAngleX = -0.60F + 0.75F * swing;
+                armLeft.rotateAngleZ = -0.45F + 0.40F * swing;
+                torso.rotateAngleX += 0.10F * swing;
+                head.rotateAngleX += 0.10F * swing;
+                legRight.rotateAngleX = -0.15F * swing;
+                legLeft.rotateAngleX = 0.15F * swing;
+                cloak.rotateAngleX = 0.40F - 0.25F * swing;
+                break;
+            }
+            case EntitySkeletonKnight.STATE_RECOVER: {
+                // 收势回气
+                float p = clamp01(tick / (float) EntitySkeletonKnight.RECOVER_TICKS);
+                armRight.rotateAngleX = -0.78F + 0.18F * p;
+                torso.rotateAngleX += 0.05F * (1.0F - p);
+                break;
+            }
+            case EntitySkeletonKnight.STATE_MELEE: {
+                // 普攻：抬起 → 下劈 → 回位
+                float p = clamp01(tick / (float) EntitySkeletonKnight.MELEE_TICKS);
+                float raise = p < 0.30F ? p / 0.30F : 1.0F;
+                float chop = p < 0.30F ? 0.0F : (p < 0.65F ? (p - 0.30F) / 0.35F : 1.0F);
+                float back = p < 0.65F ? 0.0F : (p - 0.65F) / 0.35F;
+                float angle = -0.78F - 1.35F * raise + 1.95F * chop;
+                armRight.rotateAngleX = angle + 0.18F * back;
+                torso.rotateAngleX += 0.12F * chop - 0.04F * raise;
+                armLeft.rotateAngleX = -0.05F + 0.35F * raise - 0.55F * chop;
+                break;
+            }
+            default:
+                break;
+        }
+    }
+
+    private static float clamp01(float value) {
+        return value < 0.0F ? 0.0F : (value > 1.0F ? 1.0F : value);
     }
 }

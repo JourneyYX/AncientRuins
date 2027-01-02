@@ -1,10 +1,12 @@
 package com.ancientruins.proxy;
 
+import com.ancientruins.client.gui.BossHealthOverlay;
 import com.ancientruins.client.render.RenderSkeletonKnight;
 import com.ancientruins.entity.EntitySkeletonKnight;
 
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.client.registry.IRenderFactory;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -32,5 +34,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
+        // 屏幕上方 Boss 血条与预警提示
+        MinecraftForge.EVENT_BUS.register(new BossHealthOverlay());
     }
 }

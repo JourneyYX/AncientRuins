@@ -114,7 +114,7 @@ public class CommandAncientRuins extends CommandBase {
         }
 
         sender.sendMessage(new TextComponentString(
-            TextFormatting.DARK_RED + "[AncientRuins] 骷髅骑士已生成：100 血，8 点攻击，黑甲巨剑（第一阶段为普攻测试）"
+            TextFormatting.DARK_RED + "[AncientRuins] 骷髅骑士已生成：100 血，普攻 / 冲锋 / 重劈（v1.7 技能测试版，屏幕上方有血条与预警提示）"
         ));
     }
 }
