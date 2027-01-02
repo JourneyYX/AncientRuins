@@ -2,7 +2,6 @@ package com.ancientruins;
 
 import com.ancientruins.command.CommandAncientRuins;
 import com.ancientruins.world.MegaHallGenerator;
-import com.ancientruins.world.RuinsWorldGenerator;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -18,15 +17,13 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 public class AncientRuins {
     public static final String MODID = "ancientruins";
     public static final String NAME = "Ancient Ruins";
-    public static final String VERSION = "1.4";
+    public static final String VERSION = "1.5";
 
     @Mod.Instance(MODID)
     public static AncientRuins INSTANCE;
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
-        GameRegistry.registerWorldGenerator(new RuinsWorldGenerator(), 0);
-
         // 巨型遗迹（主厅 + 分支）：低频生成、整座埋在地下，用延迟队列处理跨区块放置
         MegaHallGenerator megaHall = new MegaHallGenerator();
         GameRegistry.registerWorldGenerator(megaHall, 0);
