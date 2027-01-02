@@ -3,7 +3,7 @@ package com.ancientruins.entity;
 import java.util.List;
 import java.util.Random;
 
-import com.ancientruins.entity.ai.EntityAISkeletonKnightCombat;
+import com.ancientruins.entity.ai.EntityAIDreadlordCombat;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.MoverType;
@@ -31,14 +31,14 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 /**
- * 骷髅骑士：黑甲巨剑 Boss（第二阶段：冲锋 + 重劈 + 命中反馈）。
+ * 恐惧魔王：黑甲巨剑 Boss（第二阶段：冲锋 + 重劈 + 命中反馈）。
  *
  * <p>所有技能都走同一套状态机：预警（站定、蓄力、地面/扇形粒子提示）→ 动作（伤害判定 + 音效 + 粒子）→
  * 后摇。状态与已进行 tick 通过 {@link EntityDataManager} 同步给客户端，模型据此播放抬剑、劈砍、前倾等动作。</p>
  *
  * <p>数值都提成常量，试玩后直接改这里再编译即可。</p>
  */
-public class EntitySkeletonKnight extends EntityMob {
+public class EntityDreadlord extends EntityMob {
 
     // ---------- 动作状态 ----------
     public static final int STATE_IDLE = 0;
@@ -74,9 +74,9 @@ public class EntitySkeletonKnight extends EntityMob {
     public static final double MELEE_ARC_DOT = 0.5D;    // cos(约 60°)
 
     private static final DataParameter<Integer> ACTION_STATE =
-        EntityDataManager.createKey(EntitySkeletonKnight.class, DataSerializers.VARINT);
+        EntityDataManager.createKey(EntityDreadlord.class, DataSerializers.VARINT);
     private static final DataParameter<Integer> ACTION_TICK =
-        EntityDataManager.createKey(EntitySkeletonKnight.class, DataSerializers.VARINT);
+        EntityDataManager.createKey(EntityDreadlord.class, DataSerializers.VARINT);
 
     /** 冲锋方向（水平单位向量，蓄力开始时锁定） */
     private Vec3d chargeDir = Vec3d.ZERO;
@@ -88,9 +88,9 @@ public class EntitySkeletonKnight extends EntityMob {
     private int cleaveCooldown;
     private int meleeCooldown;
 
-    public EntitySkeletonKnight(World world) {
+    public EntityDreadlord(World world) {
         super(world);
-        this.setSize(1.2F, 2.9F);
+        this.setSize(1.0F, 3.1F);
         this.experienceValue = 50;
     }
 
@@ -115,7 +115,7 @@ public class EntitySkeletonKnight extends EntityMob {
     @Override
     protected void initEntityAI() {
         this.tasks.addTask(1, new EntityAISwimming(this));
-        this.tasks.addTask(2, new EntityAISkeletonKnightCombat(this));
+        this.tasks.addTask(2, new EntityAIDreadlordCombat(this));
         this.tasks.addTask(6, new EntityAIWanderAvoidWater(this, 1.0D));
         this.tasks.addTask(7, new EntityAIWatchClosest(this, EntityPlayer.class, 12.0F));
         this.tasks.addTask(8, new EntityAILookIdle(this));

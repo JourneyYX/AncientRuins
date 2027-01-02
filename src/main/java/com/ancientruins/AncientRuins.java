@@ -1,7 +1,7 @@
 package com.ancientruins;
 
 import com.ancientruins.command.CommandAncientRuins;
-import com.ancientruins.entity.EntitySkeletonKnight;
+import com.ancientruins.entity.EntityDreadlord;
 import com.ancientruins.proxy.CommonProxy;
 import com.ancientruins.world.MegaHallGenerator;
 
@@ -24,7 +24,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 public class AncientRuins {
     public static final String MODID = "ancientruins";
     public static final String NAME = "Ancient Ruins";
-    public static final String VERSION = "1.7";
+    public static final String VERSION = "1.8";
 
     @Mod.Instance(MODID)
     public static AncientRuins INSTANCE;
@@ -37,11 +37,11 @@ public class AncientRuins {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        // 骷髅骑士实体注册：追踪距离 80，每 3 tick 同步一次位置
+        // 恐惧魔王实体注册：追踪距离 80，每 3 tick 同步一次位置
         EntityRegistry.registerModEntity(
-            new ResourceLocation(MODID, "skeleton_knight"),
-            EntitySkeletonKnight.class,
-            "skeleton_knight",
+            new ResourceLocation(MODID, "dreadlord"),
+            EntityDreadlord.class,
+            "dreadlord",
             0,
             this,
             80,

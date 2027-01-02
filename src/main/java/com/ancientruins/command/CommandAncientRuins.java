@@ -1,6 +1,6 @@
 package com.ancientruins.command;
 
-import com.ancientruins.entity.EntitySkeletonKnight;
+import com.ancientruins.entity.EntityDreadlord;
 import com.ancientruins.structure.MegaHall;
 
 import net.minecraft.command.CommandBase;
@@ -18,7 +18,7 @@ import net.minecraft.world.World;
  * 调试用命令：
  * <ul>
  *   <li>/ancientruins place —— 在脚下生成一座主厅</li>
- *   <li>/ancientruins boss  —— 在面前约 4 格处生成一只骷髅骑士</li>
+ *   <li>/ancientruins boss  —— 在面前约 4 格处生成一只恐惧魔王</li>
  * </ul>
  *
  * <p>只有 op（权限等级 2）能用，单机开作弊即可。</p>
@@ -103,18 +103,18 @@ public class CommandAncientRuins extends CommandBase {
             throw new CommandException("前方 4 格位置被方块挡住了，先清出一点空地再生成。");
         }
 
-        EntitySkeletonKnight boss = new EntitySkeletonKnight(world);
+        EntityDreadlord boss = new EntityDreadlord(world);
         float yaw = senderEntity != null ? senderEntity.rotationYaw : 0.0F;
         boss.setLocationAndAngles(x, y, z, yaw, 0.0F);
-        boss.setCustomNameTag("骷髅骑士");
+        boss.setCustomNameTag("恐惧魔王");
         boss.setAlwaysRenderNameTag(false);
         boss.enablePersistence();
         if (!world.spawnEntity(boss)) {
-            throw new CommandException("生成骷髅骑士失败，请换个位置再试。");
+            throw new CommandException("生成恐惧魔王失败，请换个位置再试。");
         }
 
         sender.sendMessage(new TextComponentString(
-            TextFormatting.DARK_RED + "[AncientRuins] 骷髅骑士已生成：100 血，普攻 / 冲锋 / 重劈（v1.7 技能测试版，屏幕上方有血条与预警提示）"
+            TextFormatting.DARK_RED + "[AncientRuins] 恐惧魔王已生成：100 血，普攻 / 冲锋 / 重劈（v1.8 恐惧魔王版，屏幕上方有血条与预警提示）"
         ));
     }
 }

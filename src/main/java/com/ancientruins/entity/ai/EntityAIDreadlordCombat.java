@@ -1,21 +1,21 @@
 package com.ancientruins.entity.ai;
 
-import com.ancientruins.entity.EntitySkeletonKnight;
+import com.ancientruins.entity.EntityDreadlord;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
 
 /**
- * 骷髅骑士的战斗 AI：追人 + 选技能。
+ * 恐惧魔王的战斗 AI：追人 + 选技能。
  *
- * <p>近战、重劈、冲锋的伤害判定和冷却都在 {@link EntitySkeletonKnight} 里，
+ * <p>近战、重劈、冲锋的伤害判定和冷却都在 {@link EntityDreadlord} 里，
  * 这里只负责“什么时候起手”：距离近就劈或平砍，距离中等就偶尔冲锋，其余时间追着玩家走。</p>
  */
-public class EntityAISkeletonKnightCombat extends EntityAIBase {
+public class EntityAIDreadlordCombat extends EntityAIBase {
 
-    private final EntitySkeletonKnight boss;
+    private final EntityDreadlord boss;
 
-    public EntityAISkeletonKnightCombat(EntitySkeletonKnight boss) {
+    public EntityAIDreadlordCombat(EntityDreadlord boss) {
         this.boss = boss;
         this.setMutexBits(3); // 占用移动与视角，避免和闲逛任务打架
     }

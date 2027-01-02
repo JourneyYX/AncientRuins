@@ -1,8 +1,8 @@
 package com.ancientruins.proxy;
 
 import com.ancientruins.client.gui.BossHealthOverlay;
-import com.ancientruins.client.render.RenderSkeletonKnight;
-import com.ancientruins.entity.EntitySkeletonKnight;
+import com.ancientruins.client.render.RenderDreadlord;
+import com.ancientruins.entity.EntityDreadlord;
 
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
@@ -21,11 +21,11 @@ public class ClientProxy extends CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         RenderingRegistry.registerEntityRenderingHandler(
-            EntitySkeletonKnight.class,
-            new IRenderFactory<EntitySkeletonKnight>() {
+            EntityDreadlord.class,
+            new IRenderFactory<EntityDreadlord>() {
                 @Override
-                public Render<? super EntitySkeletonKnight> createRenderFor(RenderManager manager) {
-                    return new RenderSkeletonKnight(manager);
+                public Render<? super EntityDreadlord> createRenderFor(RenderManager manager) {
+                    return new RenderDreadlord(manager);
                 }
             }
         );

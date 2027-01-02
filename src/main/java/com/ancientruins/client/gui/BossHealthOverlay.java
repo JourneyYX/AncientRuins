@@ -1,6 +1,6 @@
 package com.ancientruins.client.gui;
 
-import com.ancientruins.entity.EntitySkeletonKnight;
+import com.ancientruins.entity.EntityDreadlord;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -13,7 +13,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
- * 屏幕上方 Boss 血条：附近 48 格内有骷髅骑士时显示，带预警提示文字。
+ * 屏幕上方 Boss 血条：附近 48 格内有恐惧魔王时显示，带预警提示文字。
  */
 public class BossHealthOverlay {
 
@@ -30,16 +30,16 @@ public class BossHealthOverlay {
             return;
         }
 
-        EntitySkeletonKnight boss = null;
+        EntityDreadlord boss = null;
         double best = SHOW_RANGE_SQ;
         for (Entity entity : mc.world.loadedEntityList) {
-            if (!(entity instanceof EntitySkeletonKnight)) {
+            if (!(entity instanceof EntityDreadlord)) {
                 continue;
             }
             double distSq = entity.getDistanceSq(player);
             if (distSq < best) {
                 best = distSq;
-                boss = (EntitySkeletonKnight) entity;
+                boss = (EntityDreadlord) entity;
             }
         }
         if (boss == null) {
@@ -59,13 +59,13 @@ public class BossHealthOverlay {
         Gui.drawRect(left, top, left + barWidth, top + 8, 0xAA1A1A1A);
         if (ratio > 0.0F) {
             int fillWidth = Math.max(1, (int) (barWidth * ratio));
-            Gui.drawRect(left, top, left + fillWidth, top + 8, 0xFFB02020);
-            Gui.drawRect(left, top, left + fillWidth, top + 3, 0xFFE05040);
+            Gui.drawRect(left, top, left + fillWidth, top + 8, 0xFF7A3FD0);
+            Gui.drawRect(left, top, left + fillWidth, top + 3, 0xFFB07CFF);
         }
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.disableBlend();
 
-        mc.fontRenderer.drawStringWithShadow("骷髅骑士", left, top - 12, 0xFFFFFFFF);
+        mc.fontRenderer.drawStringWithShadow("恐惧魔王", left, top - 12, 0xFFFFFFFF);
         String hpText = String.format("%.0f / %.0f", boss.getHealth(), boss.getMaxHealth());
         mc.fontRenderer.drawStringWithShadow(hpText,
             left + barWidth - mc.fontRenderer.getStringWidth(hpText), top - 12, 0xFFC0C0C0);
